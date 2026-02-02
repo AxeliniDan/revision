@@ -1,8 +1,7 @@
 import { useState, useMemo } from "react"
 import { usePatients, useCreatePatient } from "./usePatients"
 import { useNavigate } from "react-router-dom"
-import { motion } from "framer-motion"
-import { Card } from "@/components/ui/card"
+import { ThemedCard } from "@/components/ui/ThemedCard"
 import { Button } from "@/components/ui/button"
 import { Plus, Search, Filter, Check } from "lucide-react"
 import { Input } from "@/components/ui/input"
@@ -125,45 +124,38 @@ export function PatientList() {
                         )}
                     </div>
                 ) : filteredPatients.map((patient) => (
-                    <motion.div
+                    <ThemedCard
                         key={patient.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        whileHover={{ y: -8, scale: 1.02, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
-                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                        onClick={() => navigate(`/patients/${patient.id}`)}
+                        className="p-0 overflow-hidden h-full flex flex-col group cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-transform duration-300"
                     >
-                        <Card
-                            className="group relative overflow-hidden flex flex-col h-full border-gray-100 cursor-pointer"
-                            onClick={() => navigate(`/patients/${patient.id}`)}
-                        >
-                            <div className="h-32 bg-gray-100 relative">
-                                {patient.avatar_url ? (
-                                    <img src={patient.avatar_url} alt={patient.name} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
-                                ) : (
-                                    <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
-                                        No Image
-                                    </div>
-                                )}
-                                <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full text-xs font-semibold shadow-sm uppercase tracking-wider text-gray-700">
-                                    {patient.species}
+                        <div className="h-32 bg-gray-100 relative">
+                            {patient.avatar_url ? (
+                                <img src={patient.avatar_url} alt={patient.name} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                            ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
+                                    No Image
                                 </div>
+                            )}
+                            <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full text-xs font-semibold shadow-sm uppercase tracking-wider text-gray-700">
+                                {patient.species}
                             </div>
-                            <div className="p-4 flex-1 flex flex-col gap-1">
-                                <div className="flex justify-between items-start">
-                                    <h3 className="font-bold text-lg text-gray-900 group-hover:text-primary transition-colors">{patient.name}</h3>
-                                </div>
-                                <p className="text-sm text-gray-500 font-medium">{patient.breed}</p>
-                                <div className="mt-auto pt-3 flex flex-col gap-1 text-xs text-gray-400 border-t border-gray-50">
-                                    <span className="flex items-center gap-1">
-                                        👤 {patient.client_name}
-                                    </span>
-                                    <span className="flex items-center gap-1">
-                                        📞 {patient.client_phone}
-                                    </span>
-                                </div>
+                        </div>
+                        <div className="p-4 flex-1 flex flex-col gap-1">
+                            <div className="flex justify-between items-start">
+                                <h3 className="font-bold text-lg text-foreground group-hover:text-primary transition-colors">{patient.name}</h3>
                             </div>
-                        </Card>
-                    </motion.div>
+                            <p className="text-sm text-muted-foreground font-medium">{patient.breed}</p>
+                            <div className="mt-auto pt-3 flex flex-col gap-1 text-xs text-muted-foreground border-t border-border">
+                                <span className="flex items-center gap-1">
+                                    👤 {patient.client_name}
+                                </span>
+                                <span className="flex items-center gap-1">
+                                    📞 {patient.client_phone}
+                                </span>
+                            </div>
+                        </div>
+                    </ThemedCard>
                 ))}
             </div>
 
@@ -205,6 +197,6 @@ export function PatientList() {
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
-        </div>
+        </div >
     )
 }

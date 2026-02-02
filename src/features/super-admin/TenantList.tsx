@@ -1,19 +1,38 @@
 import { useState, useEffect } from "react"
-import { getTenants, Tenant } from "./mockTenants"
+import { supabase } from "@/lib/supabase"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Plus, Ban, CheckCircle, LogIn } from "lucide-react"
-// import { useTenant } from "@/context/useTenant"
-// import { useNavigate } from "react-router-dom"
+
+// Define interface locally or import from types
+interface Tenant {
+    id: string;
+    name: string;
+    status: 'active' | 'suspended' | 'trial';
+    plan: string;
+    revenue?: number;
+}
 
 export function TenantList() {
     const [tenants, setTenants] = useState<Tenant[]>([])
-    // const { setClinicId } = useTenant() 
-    // const navigate = useNavigate()
 
     useEffect(() => {
-        setTenants(getTenants())
+        const fetchTenants = async () => {
+            const { data } = await supabase.from('tenants').select('*');
+            if (data) {
+                // Adapt data if necessary or use as is
+                const adapted = data.map((t: any) => ({
+                    id: t.id,
+                    name: t.name,
+                    status: t.subscription_status === 'active' ? 'active' : 'suspended', // simple mapping
+                    plan: t.subscription_plan || 'pro',
+                    revenue: 0 // Placeholder
+                })) as Tenant[];
+                setTenants(adapted);
+            }
+        };
+        fetchTenants();
     }, [])
 
     const handleLoginAs = (tenantId: string) => {

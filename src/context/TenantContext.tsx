@@ -66,10 +66,22 @@ export function TenantProvider({ children }: { children: ReactNode }) {
 
         // --- 2. DEEP POLYMORPHISM: MATERIALS (The Core Engine) ---
         // Defaults are handled in index.css, here we override if present.
-        if (materials.surface_opacity !== undefined) root.style.setProperty('--glass-opacity', materials.surface_opacity);
-        if (materials.backdrop_blur) root.style.setProperty('--glass-blur', materials.backdrop_blur);
+
+        // CORNER RADIUS MAPPING
+        let radiusValue = '0.5rem'; // Default (Apple/Moderate)
+        if (ui.corner_style === 'sharp') radiusValue = '0px'; // Terminal
+        else if (ui.corner_style === 'round') radiusValue = '1.5rem'; // Extra Round
+        else if (materials.border_radius_global) radiusValue = materials.border_radius_global; // Explicit Override
+
+        root.style.setProperty('--radius', radiusValue);
+
+        // GLASSMOPHISM
+        const opacity = materials.surface_opacity ?? 1;
+        const blur = materials.backdrop_blur ?? '0px';
+        root.style.setProperty('--glass-opacity', opacity.toString());
+        root.style.setProperty('--glass-blur', blur);
+
         if (materials.shadow_elevation) root.style.setProperty('--glass-shadow', materials.shadow_elevation);
-        if (materials.border_radius_global) root.style.setProperty('--radius', materials.border_radius_global); // Overrides standard radius
         if (materials.border_light) root.style.setProperty('--glass-border', materials.border_light);
 
         // --- 3. MOTION PHYSICS ---
@@ -83,9 +95,6 @@ export function TenantProvider({ children }: { children: ReactNode }) {
 
         // --- 4. LEGACY LAYOUT HANDLERS (Retro Terminal specific) ---
         if (ui.layout_id === 'retro_terminal') {
-            // ... existing retro logic if needed, or rely on variables ...
-            // For now, let's keep the retro override as a specific case or migrate it to variables later.
-            // We'll keep the shadow killer for retro:
             const styleId = 'radical-overrides';
             let styleEl = document.getElementById(styleId);
             if (!styleEl) {
@@ -104,6 +113,8 @@ export function TenantProvider({ children }: { children: ReactNode }) {
         const fontFamily = typography.font_family || ui.font_family; // Support both structures
 
         if (fontFamily) {
+            root.style.setProperty('--font-primary', fontFamily);
+
             const linkId = 'dynamic-font-loader';
             let link = document.getElementById(linkId) as HTMLLinkElement;
             if (!link) {

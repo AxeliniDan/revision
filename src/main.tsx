@@ -4,11 +4,18 @@ import './index.css'
 import App from './App.tsx'
 import { initSentry } from './lib/sentry'
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
 // Initialize Error Monitoring
 initSentry();
 
+// Create a client
+const queryClient = new QueryClient()
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
   </StrictMode>,
 )

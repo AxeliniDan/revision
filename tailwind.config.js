@@ -13,6 +13,8 @@ export default {
                 ring: 'hsl(var(--ring))',
                 background: 'hsl(var(--background))',
                 foreground: 'hsl(var(--foreground))',
+                // NUEVO: Color dinámico para paneles
+                'glass-panel': "rgba(255, 255, 255, var(--glass-opacity))",
                 primary: {
                     DEFAULT: 'hsl(var(--primary))',
                     foreground: 'hsl(var(--primary-foreground))'
@@ -43,9 +45,12 @@ export default {
                 }
             },
             borderRadius: {
-                lg: 'var(--radius)',
-                md: 'calc(var(--radius) - 2px)',
-                sm: 'calc(var(--radius) - 4px)'
+                lg: "var(--radius)",
+                md: "calc(var(--radius) - 2px)",
+                sm: "calc(var(--radius) - 4px)",
+            },
+            backdropBlur: {
+                dynamic: "var(--glass-blur)", // Para usar backdrop-blur-dynamic
             },
             keyframes: {
                 'accordion-down': {
